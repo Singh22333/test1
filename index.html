@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Malta Property | Professional Property Websites</title>
+    <meta name="description" content="Transform your Malta property portfolio with Vista Websites technology. Bilingual English-Maltese property websites with mobile-first design, SEO, and full management features.">
+    <meta name="keywords" content="Malta property websites, real estate software, multifamily websites, property management Malta">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23CF142B'/%3E%3Crect x='50' width='50' height='50' fill='white'/%3E%3Crect y='50' width='50' height='50' fill='white'/%3E%3C/svg%3E">
+    
+    <style>
+        /* ====== CSS RESET & BASE ====== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --maltese-red: #CF142B;
+            --limestone-gold: #E8C547;
+            --mediterranean-teal: #00A8A8;
+            --valletta-blue: #1a365d;
+            --text-dark: #1a202c;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+            padding-top: 70px; /* for fixed header */
+        }
+
+        /* ====== ACCESSIBILITY & UTILITIES ====== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            height: 1px;
+            width: 1px;
+            overflow: hidden;
+            clip: rect(1px, 1px, 1px, 1px);
+        }
+
+        /* ====== TYPOGRAPHY SCALING ====== */
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.2; }
+        h3 { font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 1.3; }
+        h4 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+        
+        p, li {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            line-height: 1.7;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            min-height: 44px; /* touch target size */
+            min-width: 44px;
+        }
+
+        .btn-primary {
+            background: var(--limestone-gold);
+            color: var(--maltese-red);
+        }
+
+        .btn-primary:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--maltese-red);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ====== HEADER - MOBILE FIRST ====== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--maltese-red);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .logo::before {
+            content: '✠';
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        /* Desktop Navigation (hidden on mobile) */
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--limestone-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: block;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* Mobile Navigation Panel */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--maltese-red);
+            box-shadow: var(--shadow-xl);
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: block;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            background: transparent;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            padding: 0;
+            position: relative;
+        }
+
+        .language-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .language-toggle img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .lang-indicator {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--limestone-gold);
+            color: var(--maltese-red);
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .desktop-cta {
+            display: none;
+        }
+
+        /* ====== HERO SECTION - MOBILE FIRST ====== */
+        .hero {
+            padding: 4rem 1rem 5rem;
+            background: linear-gradient(135deg, var(--maltese-red) 0%, var(--valletta-blue) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: var(--limestone-gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .localities-badge {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .locality-tag {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .hero-cta .btn {
+            width: 100%;
+            max-width: 280px;
+        }
+
+        /* ====== SECTIONS ====== */
+        section {
+            padding: 4rem 1rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            color: var(--maltese-red);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-medium);
+        }
+
+        /* ====== FEATURES GRID ====== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--limestone-gold);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--maltese-red);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-medium);
+        }
+
+        /* ====== PROPERTY TYPES ====== */
+        .property-types {
+            background: var(--bg-light);
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .property-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .property-card:hover {
+            transform: scale(1.02);
+        }
+
+        .property-image {
+            height: 160px;
+            background: linear-gradient(45deg, var(--limestone-gold), var(--mediterranean-teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-info h4 {
+            color: var(--maltese-red);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ====== AMENITIES SHOWCASE ====== */
+        .amenities-showcase {
+            background: var(--bg-white);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .amenity-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .amenity-item:hover {
+            background: var(--limestone-gold);
+            transform: scale(1.05);
+        }
+
+        .amenity-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .amenity-name {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* ====== NEIGHBORHOOD GUIDE ====== */
+        .neighborhood-guide {
+            background: linear-gradient(to bottom, var(--bg-light), var(--bg-white));
+        }
+
+        .neighborhood-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .neighborhood-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .neighborhood-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--mediterranean-teal), var(--valletta-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .neighborhood-info {
+            padding: 1.5rem;
+        }
+
+        .neighborhood-info h4 {
+            color: var(--maltese-red);
+            margin-bottom: 1rem;
+        }
+
+        .neighborhood-features {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .neighborhood-features li {
+            background: var(--bg-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        /* ====== BENEFITS ====== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-visual {
+            background: linear-gradient(135deg, var(--limestone-gold), var(--mediterranean-teal));
+            border-radius: var(--radius-xl);
+            padding: 3rem 2rem;
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefits-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--mediterranean-teal);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ====== LIFESTYLE ====== */
+        .lifestyle {
+            background: var(--valletta-blue);
+            color: var(--white);
+        }
+
+        .lifestyle h2 {
+            color: var(--limestone-gold);
+        }
+
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .lifestyle-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .lifestyle-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ====== INTERACTIVE DEMO ====== */
+        .interactive-demo {
+            background: var(--bg-white);
+            padding: 3rem 1rem;
+        }
+
+        .demo-widget {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-floorplan {
+            background: var(--white);
+            border: 2px solid var(--mediterranean-teal);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .floorplan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .availability-badge {
+            background: var(--mediterranean-teal);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ====== TRUST BAR ====== */
+        .trust-bar {
+            background: var(--bg-light);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+           	align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .trust-logo {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        /* ====== CTA SECTION ====== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--maltese-red), var(--mediterranean-teal));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section .btn {
+            margin: 0.5rem;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--maltese-red);
+            color: var(--white);
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--limestone-gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--limestone-gold);
+            color: var(--maltese-red);
+            transform: scale(1.1);
+        }
+
+        /* ====== LANGUAGE SYSTEM ====== */
+        [data-lang="en"] .lang-en,
+        [data-lang="mt"] .lang-mt {
+            display: block !important;
+        }
+
+        [data-lang="en"] .lang-mt,
+        [data-lang="mt"] .lang-en {
+            display: none !important;
+        }
+
+        .lang-en, .lang-mt {
+            display: none;
+        }
+
+        span.lang-en, span.lang-mt {
+            display: inline !important;
+        }
+
+        [data-lang="en"] span.lang-mt,
+        [data-lang="mt"] span.lang-en {
+            display: none !important;
+        }
+
+        /* ====== MOBILE MENU TOGGLE ====== */
+        .mobile-menu-toggle {
+            display: block;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* ====== DESKTOP ONLY (768px and up) ====== */
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .desktop-cta {
+                display: inline-flex;
+            }
+
+            .hero {
+                padding: 5rem 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+
+            .property-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .neighborhood-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .lifestyle-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+        }
+
+        /* ====== TABLET (600px to 768px) ====== */
+        @media (min-width: 600px) and (max-width: 767px) {
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .lifestyle-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ====== LARGE DESKTOP (1200px and up) ====== */
+        @media (min-width: 1200px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            h1 { font-size: 4rem; }
+            h2 { font-size: 3rem; }
+        }
+
+        /* ====== REDUCED MOTION ====== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ====== PRINT STYLES ====== */
+        @media print {
+            header, footer, .mobile-menu-toggle, .language-toggle {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+        }
+
+        /* ====== LOADING ANIMATIONS ====== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ====== SWIPE CAROUSEL FOR MOBILE ====== */
+        .swipe-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding: 1rem 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .swipe-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .swipe-carousel > * {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body data-lang="en">
+    
+    <!-- ====== HEADER ====== -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="nav-left">
+                    <div class="logo">Malta Property</div>
+                    
+                    <!-- Desktop Navigation -->
+                    <ul class="nav-links">
+                        <li><a href="#features"><span class="lang-en">Features</span><span class="lang-mt">Karatteristiċi</span></a></li>
+                        <li><a href="#property-types"><span class="lang-en">Property Types</span><span class="lang-mt">Tipi ta' Propjetà</span></a></li>
+                        <li><a href="#amenities"><span class="lang-en">Amenities</span><span class="lang-mt">Kumditajiet</span></a></li>
+                        <li><a href="#neighborhood"><span class="lang-en">Neighborhood</span><span class="lang-mt">Inħawi</span></a></li>
+                        <li><a href="#benefits"><span class="lang-en">Benefits</span><span class="lang-mt">Vantaġġi</span></a></li>
+                        <li><a href="#lifestyle"><span class="lang-en">Lifestyle</span><span class="lang-mt">L-Istil tal-Ħajja</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Language Toggle -->
+                    <button class="language-toggle" id="langToggle" title="Toggle Language" aria-label="Toggle between English and Maltese">
+                        <img id="flagIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23012169'/%3E%3Cpath d='M12 0L0 12H12V24L24 12H12V0Z' fill='%23C8102E'/%3E%3C/svg%3E" alt="Current language">
+                        <span class="lang-indicator" id="langIndicator">EN</span>
+                    </button>
+                    
+                    <!-- Desktop CTA -->
+                    <a href="#demo" class="btn btn-primary desktop-cta">
+                        <span class="lang-en">Get Demo</span>
+                        <span class="lang-mt">Ikseb Demo</span>
+                    </a>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== MOBILE NAVIGATION PANEL ====== -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">Malta Property</div>
+            <button class="mobile-menu-toggle" id="closeMobileMenu" style="color: white;">✕</button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li><a href="#features"><span class="lang-en">Features</span><span class="lang-mt">Karatteristiċi</span></a></li>
+            <li><a href="#property-types"><span class="lang-en">Property Types</span><span class="lang-mt">Tipi ta' Propjetà</span></a></li>
+            <li><a href="#amenities"><span class="lang-en">Amenities</span><span class="lang-mt">Kumditajiet</span></a></li>
+            <li><a href="#neighborhood"><span class="lang-en">Neighborhood</span><span class="lang-mt">Inħawi</span></a></li>
+            <li><a href="#benefits"><span class="lang-en">Benefits</span><span class="lang-mt">Vantaġġi</span></a></li>
+            <li><a href="#lifestyle"><span class="lang-en">Lifestyle</span><span class="lang-mt">L-Istil tal-Ħajja</span></a></li>
+            <li><a href="#demo" class="btn btn-primary btn-block">
+                <span class="lang-en">Get Demo</span>
+                <span class="lang-mt">Ikseb Demo</span>
+            </a></li>
+        </ul>
+    </div>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="subtitle">
+                    <span class="lang-en">✠ Professional Property for Malta & Gozo ✠</span>
+                    <span class="lang-mt">✠ Propjetà Professjonali għal Malta u Għawdex ✠</span>
+                </div>
+                
+                <h1>
+                    <span class="lang-en">Websites That Convert Visitors to Tenants</span>
+                    <span class="lang-mt">Websajjs li Jikkonvertu Inqurenti f'Tenanti</span>
+                </h1>
+                
+                <p>
+                    <span class="lang-en">Empower prospects to browse units, floor plans, and amenities on their terms. Accelerate leasing with mobile-first websites built for Malta's unique property market.</span>
+                    <span class="lang-mt">Ippermetti lin-nies jiskopru l-unitajiet, il-pjanti, u l-kumditajiet skont il-konvenjenza tagħhom. Ħaffef il-proċess tal-kiri b'websajjs mibbnu għas-suq Malti.</span>
+                </p>
+                
+                <div class="localities-badge">
+                    <span class="locality-tag">🏰 Valletta</span>
+                    <span class="locality-tag">🏖️ Sliema</span>
+                    <span class="locality-tag">🌊 St. Julian's</span>
+                    <span class="locality-tag">🏞️ Mdina</span>
+                    <span class="locality-tag">🏝️ Gozo</span>
+                    <span class="locality-tag">🏘️ Three Cities</span>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="#demo" class="btn btn-primary">
+                        <span class="lang-en">Schedule Your Demo</span>
+                        <span class="lang-mt">Ħu Demo Illum</span>
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <span class="lang-en">Explore Features</span>
+                        <span class="lang-mt">Skopri Karatteristiċi</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CORE FEATURES ====== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="lang-en">Vista Websites Features</span>
+                    <span class="lang-mt">Karatteristiċi ta' Vista Websites</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Everything you need to showcase your Malta property portfolio</span>
+                    <span class="lang-mt">Kollox li għandek bżonn biex turri l-portafoll tal-propjetà Maltija tiegħek</span>
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🏠</div>
+                    <h3>
+                        <span class="lang-en">Self-Service Unit Browsing</span>
+                        <span class="lang-mt">Skopri Unitajiet B'mod Indipendenti</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Empower prospects to browse available units, floor plans, and building amenities on their own time. Speed up leasing and drive higher conversion rates.</span>
+                        <span class="lang-mt">Ippermetti lin-nies jiskopru l-unitajiet disponibbli, il-pjanti, u l-kumditajiet skont il-konvenjenza tagħhom. Ħaffef il-proċess tal-kiri.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📍</div>
+                    <h3>
+                        <span class="lang-en">Neighborhood Highlights</span>
+                        <span class="lang-mt">Inħawi Lokali</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Highlight nearby dining, entertainment, parks, and transit options. Get prospects excited about your property's location in Malta.</span>
+                        <span class="lang-mt">Uri l-ikel, divertiment, pjanti, u trasport ħdejn il-propjetà. Ġib l-inqurenti entużjasti dwar il-post.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🔍</div>
+                    <h3>
+                        <span class="lang-en">Built-in SEO Functionality</span>
+                        <span class="lang-mt">SEO Mibni Ġewwa</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Improve search engine ranking for "property in Malta" searches. Built-in tools to dominate local search results and capture organic traffic.</span>
+                        <span class="lang-mt">Improve r-rank tal-moturi tat-tiftix għal "propjetà f'Malta". Għodda biex iddomina r-riżultati lokali.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📱</div>
+                    <h3>
+                        <span class="lang-en">Mobile-First Design</span>
+                        <span class="lang-mt">Disinn Għall-Mowbajl</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Over 70% of apartment shoppers browse on mobile. Our responsive design ensures perfect experience on any device, anywhere in Malta.</span>
+                        <span class="lang-mt">Iktar minn 70% tal-inqurenti jużaw il-mowbajl. Id-disinn tagħna jiggarantixxi esperjenza perfetta fuq kull mezz.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📋</div>
+                    <h3>
+                        <span class="lang-en">Online Applications</span>
+                        <span class="lang-mt">Applikazzjonijiet Online</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Streamline the application process with integrated online forms. Autofill capabilities and document upload make it easy for prospects to apply.</span>
+                        <span class="lang-mt">Semplifika l-applikazzjoni b'formoli online integrati. Il-prospetti jistgħu jużaw autofill u jittellgħu dokumenti.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>
+                        <span class="lang-en">Interactive Site Maps</span>
+                        <span class="lang-mt">Mapepps Interattivi</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Interactive community layout lets prospects explore floor plans, amenities, parking, and choose their ideal unit location.</span>
+                        <span class="lang-mt">Mapepps interattivi tal-komunità jippermettu lin-nies jiskopru l-pjanti, il-parking, u jgħażlu l-unità ideali.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🤖</div>
+                    <h3>
+                        <span class="lang-en">AI Chatbot & Widgets</span>
+                        <span class="lang-mt">Chatbot AI & Widgets</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Interactive chatbot answers questions 24/7. Video leasing widgets and FAQ modules increase conversion rates by 44%.</span>
+                        <span class="lang-mt">Chatbot jirrispondi għal mistoqsijiet 24/7. Widgets ta' video leasing u FAQ iżidu l-konverżjoni b'44%.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💳</div>
+                    <h3>
+                        <span class="lang-en">Online Rent Collection</span>
+                        <span class="lang-mt">Ġbir ta' Kiri Online</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Integrated payment processing for rent and fees. Secure, PCI-compliant system trusted by 200+ clients across North America.</span>
+                        <span class="lang-mt">Ipproċessar integrat għall-ħlasijiet tal-kiri u l-miżati. Sistema sigura, PCI-compliant, u fdata minn 200+ klijent.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🔧</div>
+                    <h3>
+                        <span class="lang-en">Maintenance Management</span>
+                        <span class="lang-mt">Ġestjoni tal-Manutenzjoni</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Track maintenance requests from submission to completion. Real-time status updates and resident communication portal.</span>
+                        <span class="lang-mt">Segwi t-talbiet tal-manutenzjoni mit-tressiq sal-kumpliment. Aġġornamenti f'ħin reali u portal ta' komunikazzjoni.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📊</div>
+                    <h3>
+                        <span class="lang-en">Real-Time Availability</span>
+                        <span class="lang-mt">Disponibbiltà f'Ħin Reali</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Live updates on unit availability and pricing. Integration with your PMS ensures prospects see current, accurate information.</span>
+                        <span class="lang-mt">Aġġornamenti live dwar id-dispoċibbiltà u l-prezzijiet. L-integrazzjoni mal-PMS tiżgura informazzjoni eżatta.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💰</div>
+                    <h3>
+                        <span class="lang-en">Expense Calculator</span>
+                        <span class="lang-mt">Kalkulatur tal-Infiq</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Interactive calculators help prospects understand total cost of living. Increases lead quality and reduces unqualified inquiries.</span>
+                        <span class="lang-mt">Kalkulaturi interattivi jgħinu lin-nies jifhmu l-ispiża totali. Iżidu l-kwalità tal-leads.</span>
+                    </p>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📷</div>
+                    <h3>
+                        <span class="lang-en">Virtual Tours & Gallery</span>
+                        <span class="lang-mt">Turi Virtuali & Gallery</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">High-quality photo galleries and virtual tour integration. Show prospects every detail before they schedule an in-person visit.</span>
+                        <span class="lang-mt">Gallery ta' ritratti ta' kwalità għolja u turi virtuali. Uri kull dettall qabel iż-żjara personali.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROPERTY TYPES ====== -->
+    <section class="property-types" id="property-types">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="lang-en">Specialized for Maltese Property</span>
+                    <span class="lang-mt">Speċjalizzat għal Propjetà Maltija</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Templates designed for every unique property type in Malta</span>
+                    <span class="lang-mt">Templates imma ġġewwa għal kull tip ta' propjetà unika f'Malta</span>
+                </p>
+            </div>
+            
+            <div class="swipe-carousel">
+                <div class="property-card">
+                    <div class="property-image">🏘️</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Traditional Farmhouses</span>
+                            <span class="lang-mt">Qanfud Tradizzjonali</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">Limestone gems in Gozo & Żebbuġ with authentic character</span>
+                            <span class="lang-mt">Ġebla sabiħa f'Għawdex u ż-Żebbuġ bil-karattru ġenwin</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image">🏠</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Historic Townhouses</span>
+                            <span class="lang-mt">Townhouses Storiku</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">Bormla & Isla properties with Maltese balconies</span>
+                            <span class="lang-mt">Propjetajiet f'Bormla u l-Isla bil-gallariji Maltin</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image">🏢</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Modern Apartments</span>
+                            <span class="lang-mt">Apartments Moderni</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">Contemporary flats in Sliema & St. Julian's</span>
+                            <span class="lang-mt">Flazzjonijiet kurrenti f'Tas-Sliema u San Ġiljan</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image">🏰</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Palazzi & Villas</span>
+                            <span class="lang-mt">Palazzi & Vilas</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">High-end properties in Attard & Madliena</span>
+                            <span class="lang-mt">Propjetà ta' klassi għolja f'Ħ'Attard u Madliena</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image">🏪</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Commercial Spaces</span>
+                            <span class="lang-mt">Spazji Kummerċjali</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">Business locations in Ta' Qroqq & Qawra</span>
+                            <span class="lang-mt">Postijiet tan-negozju f'Tal-Qroqq u l-Qawra</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="property-card">
+                    <div class="property-image">🏖️</div>
+                    <div class="property-info">
+                        <h4>
+                            <span class="lang-en">Holiday Rentals</span>
+                            <span class="lang-mt">Vakanzi Rentals</span>
+                        </h4>
+                        <p>
+                            <span class="lang-en">Short-lets in Buġibba & Marsaskala</span>
+                            <span class="lang-mt">Għexieren f'Buġibba u Marsaskala</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== AMENITIES SHOWCASE ====== -->
+    <section class="amenities-showcase" id="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="lang-en">Amenities Showcase</span>
+                    <span class="lang-mt">Kumditajiet</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Highlight what makes your property special</span>
+                    <span class="lang-mt">Uri liex jagħmel il-propjetà tiegħek speċjali</span>
+                </p>
+            </div>
+            
+            <div class="amenities-grid">
+                <div class="amenity-item">
+                    <div class="amenity-icon">🏊</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Pool</span>
+                        <span class="lang-mt">Pjazza</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🏋️</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Gym</span>
+                        <span class="lang-mt">Ġimnastika</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🚗</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Parking</span>
+                        <span class="lang-mt">Parkeġġ</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🐕</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Pet Friendly</span>
+                        <span class="lang-mt">L-Annimali Domestiċi</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🌳</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Garden</span>
+                        <span class="lang-mt">Ġnien</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🔒</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Security</span>
+                        <span class="lang-mt">Sigurtà</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">📶</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">WiFi</span>
+                        <span class="lang-mt">WiFi</span>
+                    </div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🚲</div>
+                    <div class="amenity-name">
+                        <span class="lang-en">Bike Storage</span>
+                        <span class="lang-mt">Depożitu tar-Roti</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== NEIGHBORHOOD GUIDE ====== -->
+    <section class="neighborhood-guide" id="neighborhood">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="lang-en">Neighborhood & Local Area</span>
+                    <span class="lang-mt">Inħawi Lokali</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Show prospects the lifestyle beyond your property</span>
+                    <span class="lang-mt">Uri lill-inqurenti l-istil tal-ħajja lil hinn mill-propjetà</span>
+                </p>
+            </div>
+            
+            <div class="neighborhood-grid">
+                <div class="neighborhood-card">
+                    <div class="neighborhood-image">
+                        <span class="lang-en">Valletta Old Town</span>
+                        <span class="lang-mt">Valletta Belt Kbira</span>
+                    </div>
+                    <div class="neighborhood-info">
+                        <h4>Valletta</h4>
+                        <p>
+                            <span class="lang-en">Capital city with UNESCO heritage, museums, and fine dining</span>
+                            <span class="lang-mt">Belt kapitali b'wirt UNESCO, musewijiet, u ikel fin</span>
+                        </p>
+                        <ul class="neighborhood-features">
+                            <li>🏛️ Museums</li>
+                            <li>🍽️ Restaurants</li>
+                            <li>🚌 Bus Terminal</li>
+                            <li>⛴️ Ferry</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="neighborhood-card">
+                    <div class="neighborhood-image">
+                        <span class="lang-en">Sliema Promenade</span>
+                        <span class="lang-mt">Promenade tas-Sliema</span>
+                    </div>
+                    <div class="neighborhood-info">
+                        <h4>Sliema & St. Julian's</h4>
+                        <p>
+                            <span class="lang-en">Coastal lifestyle with beaches, shopping, and nightlife</span>
+                            <span class="lang-mt">Ħajja mal-kosta b'bajjiet, xiri, u nightlife</span>
+                        </p>
+                        <ul class="neighborhood-features">
+                            <li>🏊 Beaches</li>
+                            <li>🛍️ Shopping</li>
+                            <li>🎭 Entertainment</li>
+                            <li>🚌 Transport</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="neighborhood-card">
+                    <div class="neighborhood-image">
+                        <span class="lang-en">Three Cities</span>
+                        <span class="lang-mt">It-Tlett Ibliet</span>
+                    </div>
+                    <div class="neighborhood-info">
+                        <h4>Vittoriosa, Senglea, Cospicua</h4>
+                        <p>
+                            <span class="lang-en">Historic harbor cities with authentic Maltese character</span>
+                            <span class="lang-mt">Bliet storiku tal-port b'karattru Malti ġenwin</span>
+                        </p>
+                        <ul class="neighborhood-features">
+                            <li>⚓ Marina</li>
+                            <li>🏛️ History</li>
+                            <li>🍷 Restaurants</li>
+                            <li>🚌 Bus</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== INTERACTIVE DEMO WIDGET ====== -->
+    <section class="interactive-demo">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="lang-en">Live Floor Plan Widget</span>
+                    <span class="lang-mt">Widget tal-Pjanti fis-Ħin Reali</span>
+                </h2>
+                <p>
+                    <span class="lang-en">See how prospects interact with your property</span>
+                    <span class="lang-mt">Ara kif l-inqurenti jinteraġixxu mal-propjetà tiegħek</span>
+                </p>
+            </div>
+            
+            <div class="demo-widget">
+                <div class="demo-floorplan">
+                    <div class="floorplan-header">
+                        <h4>2-Bedroom Apartment - Floor 3</h4>
+                        <span class="availability-badge">
+                            <span class="lang-en">Available Now</span>
+                            <span class="lang-mt">Disponibbli</span>
+                        </span>
+                    </div>
+                    <p style="color: var(--text-medium); margin-bottom: 1rem;">
+                        <span class="lang-en">85 sqm • €1,200/month • Balcony with sea view</span>
+                        <span class="lang-mt">85 m² • €1,200/xahar • Gallarija ma' vista tal-baħar</span>
+                    </p>
+                    <a href="#" class="btn btn-primary btn-block">
+                        <span class="lang-en">View Details & Apply</span>
+                        <span class="lang-mt">Ara Dettalji & Applika</span>
+                    </a>
+                </div>
+                
+                <div class="demo-floorplan">
+                    <div class="floorplan-header">
+                        <h4>1-Bedroom Studio - Floor 1</h4>
+                        <span class="availability-badge" style="background: var(--limestone-gold); color: var(--maltese-red);">
+                            <span class="lang-en">Available Sep 1</span>
+                            <span class="lang-mt">Disponibbli 1 Set</span>
+                        </span>
+                    </div>
+                    <p style="color: var(--text-medium); margin-bottom: 1rem;">
+                        <span class="lang-en">45 sqm • €800/month • Ground floor access</span>
+                        <span class="lang-mt">45 m² • €800/xahar • Aċċess art</span>
+                    </p>
+                    <a href="#" class="btn btn-primary btn-block">
+                        <span class="lang-en">View Details & Apply</span>
+                        <span class="lang-mt">Ara Dettalji & Applika</span>
+                    </a>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <p style="color: var(--text-light); font-size: 0.9rem;">
+                        <span class="lang-en">Prices and availability update in real-time from your PMS</span>
+                        <span class="lang-mt">I-prezzijiet u d-dispoċibbiltà jiġu aġġornati f'ħin reali mill-PMS tiegħek</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TRUST BAR ====== -->
+    <section class="trust-bar">
+        <div class="container">
+            <h3>
+                <span class="lang-en">Trusted by Property Leaders</span>
+                <span class="lang-mt">Fdat mill-Awtoritajiet tal-Propjetà</span>
+            </h3>
+            <div class="trust-logos">
+                <div class="trust-logo">
+                    <div style="font-size: 2rem;">🏆</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);">SOC 2</div>
+                </div>
+                <div class="trust-logo">
+                    <div style="font-size: 2rem;">⭐</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);">Top Rated</div>
+                </div>
+                <div class="trust-logo">
+                    <div style="font-size: 2rem;">🔒</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);">PCI Compliant</div>
+                </div>
+                <div class="trust-logo">
+                    <div style="font-size: 2rem;">📈</div>
+                    <div style="font-size: 0.8rem; color: var(--text-light);">500+ Clients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== BENEFITS ====== -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefits-content animate-on-scroll">
+                    <h3>
+                        <span class="lang-en">Everything You Need for Malta Property Success</span>
+                        <span class="lang-mt">Kollox Għas-Suċċess tal-Propjetà Maltija</span>
+                    </h3>
+                    <p>
+                        <span class="lang-en">Our platform is built with Malta in mind - Maltese life, history, and our unique property market.</span>
+                        <span class="lang-mt">Il-pjattaforma tagħna hija mibnija b'moħħ Malta - il-ħajja Maltija, l-istorja, u s-suq uniku tagħna.</span>
+                    </p>
+                    
+                    <ul class="benefits-list">
+                        <li>
+                            <span class="lang-en">Customizable templates for every property type</span>
+                            <span class="lang-mt">Templates immorranjati għal kull tip ta' propjetà</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Integrated tenant portal in Maltese & English</span>
+                            <span class="lang-mt">Portal integrat għat-tenant bil-Malti u bl-Ingliż</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Real-time availability and pricing updates</span>
+                            <span class="lang-mt">Aġġornamenti f'ħin reali tad-dispoċibbiltà u l-prezzijiet</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Automated lead capture from Facebook & Google</span>
+                            <span class="lang-mt">Kattura awtomatika ta' leads minn Facebook & Google</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Professional photo gallery assistance</span>
+                            <span class="lang-mt">Gallery ta' ritratti professjonali bl-għajnuna tagħna</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Local SEO for "property in Malta" searches</span>
+                            <span class="lang-mt">SEO lokali għal "propjetà f'Malta" u aktar</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">GDPR compliant data handling</span>
+                            <span class="lang-mt">Ħidma tad-data konformi mal-GDPR</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Maltese support team, 7 days a week</span>
+                            <span class="lang-mt">Appoġġ bil-Malti, 7 ijiem fix-xahar</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="benefits-visual animate-on-scroll">
+                    <div>
+                        <h4 style="font-size: 2.5rem; margin-bottom: 1rem;">500+</h4>
+                        <p style="font-size: 1.3rem;">
+                            <span class="lang-en">Maltese Properties</span>
+                            <span class="lang-mt">Propjetajiet Maltin</span>
+                        </p>
+                        <p style="font-size: 1rem; margin-top: 1rem;">
+                            <span class="lang-en">Already using our platform to accelerate leasing</span>
+                            <span class="lang-mt">Qed jużaw il-pjattaforma biex iħaffħu l-kiri</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== LIFESTYLE ====== -->
+    <section class="lifestyle" id="lifestyle">
+        <div class="container">
+            <h2>
+                <span class="lang-en">Showcase the Maltese Lifestyle</span>
+                <span class="lang-mt">Ivvinta l-Istil tal-Ħajja Maltija</span>
+            </h2>
+            <p>
+                <span class="lang-en">Show prospects what life in Malta could be</span>
+                <span class="lang-mt">Uri lin-nies x'forsi jkollhom jekk jgħixu f'Malta</span>
+            </p>
+            
+            <div class="lifestyle-grid">
+                <div class="lifestyle-item animate-on-scroll">
+                    <div class="icon">☀️</div>
+                    <h4>300+ Days</h4>
+                    <p>
+                        <span class="lang-en">Of sunshine</span>
+                        <span class="lang-mt">Tax-xemx</span>
+                    </p>
+                </div>
+                <div class="lifestyle-item animate-on-scroll">
+                    <div class="icon">🏊</div>
+                    <h4>
+                        <span class="lang-en">Beaches</span>
+                        <span class="lang-mt">Bajjiet</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Mellieha & Golden Bay</span>
+                        <span class="lang-mt">Mellieħa u Golden Bay</span>
+                    </p>
+                </div>
+                <div class="lifestyle-item animate-on-scroll">
+                    <div class="icon">🍽️</div>
+                    <h4>Cuisine</h4>
+                    <p>
+                        <span class="lang-en">Pastizzi & fenkata</span>
+                        <span class="lang-mt">Pastizzi u fenkata</span>
+                    </p>
+                </div>
+                <div class="lifestyle-item animate-on-scroll">
+                    <div class="icon">🎭</div>
+                    <h4>
+                        <span class="lang-en">Culture</span>
+                        <span class="lang-mt">Kultura</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">Festa & Carnival</span>
+                        <span class="lang-mt">Festa u Karnival</span>
+                    </p>
+                </div>
+                <div class="lifestyle-item animate-on-scroll">
+                    <div class="icon">🚢</div>
+                    <h4>
+                        <span class="lang-en">Transport</span>
+                        <span class="lang-mt">Trasport</span>
+                    </h4>
+                    <p>
+                        <span class="lang-en">To Sicily & Gozo</span>
+                        <span class="lang-mt">Għal Sqallija u Għawdex</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FINAL CTA ====== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>
+                <span class="lang-en">Ready to Transform Your Property Marketing?</span>
+                <span class="lang-mt">Lest biex Tibda?</span>
+            </h2>
+            <p>
+                <span class="lang-en">Join 500+ Malta property professionals accelerating their leasing</span>
+                <span class="lang-mt">Ingħaqad ma' 500+ professjonisti tal-propjetà Maltija</span>
+            </p>
+            <a href="#demo" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;">
+                <span class="lang-en">Get Started Today</span>
+                <span class="lang-mt">Ikkuntattjana Illum</span>
+            </a>
+            <p style="margin-top: 1.5rem; opacity: 0.8;">
+                <span class="lang-en">Or call us at +356 21XX XXXX</span>
+                <span class="lang-mt">Jew ċempelna fuq +356 21XX XXXX</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">✠ Malta Property</div>
+                <p>
+                    <span class="lang-en">Professional websites for Malta's property market</span>
+                    <span class="lang-mt">Websajjs professjonali għas-suq tal-propjetà Maltija</span>
+                </p>
+                
+                <div class="footer-links">
+                    <a href="#privacy">
+                        <span class="lang-en">Privacy Policy</span>
+                        <span class="lang-mt">Politika tal-Privatezza</span>
+                    </a>
+                    <a href="#terms">
+                        <span class="lang-en">Terms of Service</span>
+                        <span class="lang-mt">Termini tas-Servizz</span>
+                    </a>
+                    <a href="#support">
+                        <span class="lang-en">Maltese Support</span>
+                        <span class="lang-mt">Appoġġ bil-Malti</span>
+                    </a>
+                    <a href="#contact">
+                        <span class="lang-en">Contact: +356 21XX XXXX</span>
+                        <span class="lang-mt">Kuntatt: +356 21XX XXXX</span>
+                    </a>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                </div>
+                
+                <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+                    <span class="lang-en">
+                        &copy; 2024 Malta Property Solutions. All rights reserved.<br>
+                        Made in Malta for Maltese property professionals
+                    </span>
+                    <span class="lang-mt">
+                        &copy; 2024 Malta Property Solutions. Drittijiet riżervati kollha.<br>
+                        Magħmul f'Malta biex jaqdi lill-Maltin u lil min iħobb Malta
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ====== LANGUAGE TOGGLE SYSTEM ======
+        const langToggle = document.getElementById('langToggle');
+        const flagIcon = document.getElementById('flagIcon');
+        const langIndicator = document.getElementById('langIndicator');
+        const body = document.body;
+
+        const languages = {
+            en: {
+                flag: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"%3E%3Crect width="24" height="24" fill="%23012169"/%3E%3Cpath d="M12 0L0 12H12V24L24 12H12V0Z" fill="%23C8102E"/%3E%3C/svg%3E',
+                code: 'EN',
+                name: 'English'
+            },
+            mt: {
+                flag: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"%3E%3Crect width="24" height="24" fill="%23CF142B"/%3E%3Crect x="12" width="12" height="12" fill="white"/%3E%3Crect y="12" width="12" height="12" fill="white"/%3E%3C/svg%3E',
+                code: 'MT',
+                name: 'Malti'
+            }
+        };
+
+        // Initialize language from localStorage or default
+        let currentLang = localStorage.getItem('maltaPropertyLang') || 'en';
+        body.setAttribute('data-lang', currentLang);
+        updateLanguageDisplay();
+
+        function updateLanguageDisplay() {
+            flagIcon.src = languages[currentLang].flag;
+            flagIcon.alt = languages[currentLang].name;
+            langIndicator.textContent = languages[currentLang].code;
+            
+            // Update document language
+            document.documentElement.lang = currentLang === 'mt' ? 'mt' : 'en';
+        }
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'mt' : 'en';
+            body.setAttribute('data-lang', currentLang);
+            localStorage.setItem('maltaPropertyLang', currentLang);
+            updateLanguageDisplay();
+            
+            // Animate the toggle
+            langToggle.style.transform = 'scale(1.15)';
+            setTimeout(() => {
+                langToggle.style.transform = 'scale(1)';
+            }, 200);
+        });
+
+        // ====== MOBILE MENU SYSTEM ======
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+
+        function openMobileMenu() {
+            mobileNav.classList.add('active');
+            mobileNavOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenuFunc() {
+            mobileNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuToggle.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        mobileNavOverlay.addEventListener('click', closeMobileMenuFunc);
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.mobile-nav-menu a').forEach(link => {
+            link.addEventListener('click', closeMobileMenuFunc);
+        });
+
+        // ====== SMOOTH SCROLLING ======
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70; // Account for fixed header
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ====== SCROLL ANIMATIONS ======
+        const animateOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            animateOnScroll.observe(el);
+        });
+
+        // ====== HEADER SHADOW ON SCROLL ======
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(207,20,43,0.3)';
+            } else {
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // ====== TOUCH GESTURES FOR CAROUSEL ======
+        const swipeCarousels = document.querySelectorAll('.swipe-carousel');
+        swipeCarousels.forEach(carousel => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            carousel.addEventListener('touchstart', (e) => {
+                isDown = true;
+                startX = e.touches[0].pageX - carousel.offsetLeft;
+                scrollLeft = carousel.scrollLeft;
+            });
+
+            carousel.addEventListener('touchmove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.touches[0].pageX - carousel.offsetLeft;
+                const walk = (x - startX) * 2;
+                carousel.scrollLeft = scrollLeft - walk;
+            });
+
+            carousel.addEventListener('touchend', () => {
+                isDown = false;
+            });
+        });
+
+        // ====== PERFORMANCE & ACCESSIBILITY ======
+        // Preload critical images
+        const criticalImages = [languages.en.flag, languages.mt.flag];
+        criticalImages.forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Set focus-visible polyfill for better keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-nav');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('keyboard-nav');
+        });
+
+        console.log('Malta Property Websites - Vista Technology Loaded ✅');
+    </script>
+</body>
+</html>
